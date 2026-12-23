@@ -64,6 +64,10 @@
 .cl .go{display:inline;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:inherit;cursor:pointer;text-decoration:underline transparent;text-underline-offset:4px;transition:text-decoration-color .12s}
 .cl .go:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
 .cl .st,.cl .row,.cl #stages tbody tr{cursor:pointer}.cl .st:hover .go,.cl .row:hover .go,.cl tr:hover .go,.cl .go:hover{text-decoration-color:currentColor}
+/* In a team's matches, the badge and the result circle move together when you point at either one or at the name */
+.cl .m>.cr,.cl .m>.wdl{transition:transform .2s var(--ease)}.cl .m>.cr{cursor:pointer}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.cl .m:has(>.cr:hover,>.wdl:hover,.go:hover)>:is(.cr,.wdl){transform:translateY(-3px) scale(1.16)}}
+.cl .m:has(>.cr:hover) .go{text-decoration-color:currentColor}
 .cl .back svg{width:16px;height:16px}
 .cl .ars{display:flex;gap:8px;margin:0 auto}.cl .ar{width:44px;padding:0;justify-content:center}
 @media (max-width:640px){.cl .tm3{width:44px;padding:0;justify-content:center}.cl .tm3>span{font-size:0;gap:0}}
@@ -636,7 +640,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('.back'))return visit(null);
   const ar=e.target.closest('.ar');if(ar){const step=ar.dataset.step;visit(ar.dataset.team,null,true);return view.querySelector('.ar[data-step="'+step+'"]').focus({preventScroll:true})} // stays under the finger, and the browser's back button still leaves the team pages
   if(String(getSelection())&&!e.target.closest('.go'))return;
-  const box=e.target.closest('.go')||e.target.closest('#home .st,#home .row,#stages tbody tr');if(!box)return;
+  const logo=e.target.closest('.m>.cr'),box=logo?logo.parentNode.querySelector('.go'):e.target.closest('.go')||e.target.closest('#home .st,#home .row,#stages tbody tr');if(!box)return;
   const team=(box.matches('.go')?box:box.querySelector('.go')).dataset.team,where=box.closest('.steps,.bars,tbody');
   if(where)opener={team,where:where.matches('.steps')?'.steps':where.matches('.bars')?'.bars':'tbody'};
   const badge=!current&&box.closest('.st,.row,tr').querySelector('.cr'),q=badge&&badge.getBoundingClientRect(); // its crest travels to the top of the team's page
