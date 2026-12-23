@@ -5,6 +5,6 @@ Website: https://trevorreed6510.github.io/champions-league-2027/
 
 Squads come from the clubs' English Wikipedia pages (CC BY-SA 4.0).
 
-Line-ups are from footballcritic.com and player details from Wikipedia (CC BY-SA 4.0). Flags are from flag-icons (MIT licence).
+Match facts and Champions League stats are from ESPN, line-ups from footballcritic.com, injuries from sportsgambler.com and soccernews.com, and player details from Wikipedia (CC BY-SA 4.0). Flags are from flag-icons (MIT licence).
 
 Not affiliated with UEFA or any club. Club crests belong to their owners.
