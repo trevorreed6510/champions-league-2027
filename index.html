@@ -75,19 +75,19 @@
 .cl .mb{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 14px;border:1.5px solid var(--bar);border-radius:18px;background:none;color:var(--bar);font:inherit;font-size:14px;font-weight:650;white-space:nowrap;cursor:pointer;transition:background-color .16s,color .16s}
 .cl .mb:hover,.cl .mb[aria-expanded=true]{background:var(--bar);color:var(--bg)}.cl .mb:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .cl .mb svg{width:14px;height:14px;transition:transform .24s cubic-bezier(.2,.7,.2,1)}.cl .mb[aria-expanded=true] svg{transform:rotate(180deg)}
-.cl .mf{--us:var(--bar);--them:#3b5bd6;display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s cubic-bezier(.2,.7,.2,1),visibility 0s .3s}.cl.dark .mf{--them:#91a7ff}
+.cl .mf{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s cubic-bezier(.2,.7,.2,1),visibility 0s .3s}.cl .mi{--us:var(--us-f);--them:var(--them-f);--us-e:var(--us-l);--them-e:var(--them-l)}.cl.dark .mi{--us:var(--us-n);--them:var(--them-n);--us-e:var(--us-d);--them-e:var(--them-d)}
 .cl .mf.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .3s cubic-bezier(.2,.7,.2,1)}.cl .mf>div{overflow:hidden}
 .cl .mi{background:var(--soft);border-radius:12px;margin:4px 0 18px;padding:18px clamp(14px,2.4vw,24px) 20px;font-size:15px}
 .cl .mi h3{font-size:16px;margin:0 0 10px}.cl section .mi .say{margin:0 0 16px;font-size:17px;font-weight:600;max-width:none}
-.cl .vs{display:flex;justify-content:space-between;gap:16px;font-weight:700;margin-bottom:6px}.cl .vs span::before,.cl .ev span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;background:var(--c)}
+.cl .vs{display:flex;justify-content:space-between;gap:16px;font-weight:700;margin-bottom:6px}.cl .vs>span{display:flex;align-items:center;gap:10px;font-size:17px;padding-bottom:7px;border-bottom:5px solid var(--c);box-shadow:0 1px 0 var(--e)}.cl .vs>span:last-child{flex-direction:row-reverse;text-align:right}.cl .ev div>span{position:relative;padding-left:32px}.cl .ev .cr{position:absolute;left:0;top:-1px}
 .cl .tl{position:relative;height:52px;margin:0 9px}.cl .tl::before{content:"";position:absolute;left:-9px;right:-9px;top:25px;height:2px;background:var(--mut);opacity:.5}
-.cl .tl i{position:absolute;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--c);border:2px solid var(--soft)}.cl .tl i.up{top:5px}.cl .tl i.dn{top:31px}.cl .tl i.red{border-radius:2px;width:12px;margin-left:-6px;background:#d11f2f}
+.cl .tl i{position:absolute;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--c);border:1.5px solid var(--e)}.cl .tl i.up{top:5px}.cl .tl i.dn{top:31px}.cl .tl i.red{border-radius:2px;width:12px;margin-left:-6px;background:#d11f2f;border-color:var(--soft)}
 .cl .tl b{position:absolute;top:19px;height:14px;width:2px;margin-left:-1px;background:var(--mut)}
 .cl .tx{position:relative;display:flex;justify-content:space-between;color:var(--mut);font-size:13px;margin-bottom:14px}
-.cl .ev{display:grid;gap:4px;margin:0 0 20px}.cl .ev div{display:grid;grid-template-columns:52px minmax(0,1fr);font-variant-numeric:tabular-nums}.cl .ev small{color:var(--mut);font-size:14px}
+.cl .ev{display:grid;gap:7px;margin:0 0 20px}.cl .ev div{display:grid;grid-template-columns:52px minmax(0,1fr);font-variant-numeric:tabular-nums}.cl .ev small{color:var(--mut);font-size:14px}
 .cl .mg{display:grid;grid-template-columns:1fr 1fr;gap:28px}@media (max-width:760px){.cl .mg{grid-template-columns:1fr}}
-.cl .sr{display:grid;grid-template-columns:1fr auto 1fr;gap:2px 8px;margin-bottom:11px;font-variant-numeric:tabular-nums}.cl .sr b:last-of-type{text-align:right}.cl .sr div{grid-column:1/-1;display:flex;gap:2px;height:9px}
-.cl .sr i{display:block;height:100%;background:var(--c)}.cl .sr i:first-child{border-radius:4px 0 0 4px}.cl .sr i:last-child{border-radius:0 4px 4px 0}
+.cl .sr{display:grid;grid-template-columns:1fr auto 1fr;gap:2px 8px;margin-bottom:11px;font-variant-numeric:tabular-nums}.cl .sr b:last-of-type{text-align:right}.cl .sr div{grid-column:1/-1;display:flex;gap:2px;height:11px}
+.cl .sr i{display:block;height:100%;background:var(--c);box-shadow:inset 0 0 0 1px var(--e)}.cl .sr i:first-child{border-radius:4px 0 0 4px}.cl .sr i:last-child{border-radius:0 4px 4px 0}
 .cl .sm{display:block;width:100%;border-radius:8px}.cl section .mi .cap{margin:8px 0 0;font-size:14px;color:var(--mut)}
 @media (max-width:480px){.cl .mb u{display:none}.cl .mb{padding:0 11px}.cl .m.rs{gap:9px}}.cl .mb u{text-decoration:none}.cl .mb .sf{display:none}@media (max-width:480px){.cl .mb .sf{display:inline}}
 @media (prefers-reduced-motion:reduce){.cl .mf,.cl .mf.open,.cl .mb,.cl .mb svg{transition:none}}
@@ -451,28 +451,42 @@ const match=(el,m,cls)=>{const r=mk('m '+cls,el);let res;if(cls!=='nx'){res=m.gf
 // Match facts: a button on every result opens the goals, the main numbers and a map of the shots
 const NS='http://www.w3.org/2000/svg',vec=(p,n,a)=>{const e=document.createElementNS(NS,n);Object.entries(a).forEach(([k,v])=>e.setAttribute(k,v));p.append(e);return e};
 let opened=new Set();
+// Club colours, first choice first. When two clubs look alike, the opponent takes a later one
+const KIT={'Barcelona':'A50044 004D98 EDBB00','PSG':'0A4A80 DA291C','Real Madrid':'F2B41B 2B4FA2 7A5BB5','Arsenal':'EF0107 0C3C78 9C824A','Bayern Munich':'DC052D 0066B2','Man City':'6CABDD 1C2C5B D4A12A','Inter':'0A3FA8 111111 C8A45C','Liverpool':'C8102E 00A398','Borussia Dortmund':'FDE100 111111','Aston Villa':'7A003C 95BFE5','Como':'0F4C81 7FB3E6','Sporting':'008057 E8C100','Porto':'0055B8 6BB5E8 D6A42A','Atlético Madrid':'CB3524 262E61','Betis':'00954C E0B500','Galatasaray':'A90432 FDB912','Roma':'8E1F2F F0BC42','Club Brugge':'0078BF 111111','Villarreal':'FFE100 005187','RB Leipzig':'DD0741 0C2A5B','Man United':'DA291C FBE122 111111','Napoli':'12A0D7 003C82','Fenerbahçe':'163962 FFED00','Bodø/Glimt':'FFDD00 111111','Lille':'E01E13 20325F','Stuttgart':'E32219 FFCE00','PSV':'ED1C24 C9A04E','Viking':'6B1424 C9A04E','Shakhtar Donetsk':'F58113 111111','Lens':'D5121E FFD900','Slavia Prague':'E5141F D9A441','AEK Athens':'FFD400 111111','LASK':'111111 9AA0A6','Feyenoord':'E30613 111111','Slovan Bratislava':'1E9BDC 0B2B5C','Sabah':'E84DA0 111111'};
+const rgb=h=>[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+const lab=([r,g,b])=>{const [l,m,s]=[.4122*r+.5363*g+.0515*b,.2119*r+.6807*g+.1074*b,.0883*r+.2817*g+.63*b].map(Math.cbrt);return [.2105*l+.7936*m-.0041*s,1.978*l-2.4286*m+.4506*s,.0259*l+.7828*m-.8087*s]};
+const lum=h=>{const [r,g,b]=rgb(h);return .2126*r+.7152*g+.0722*b},contrast=(a,b)=>{const [x,y]=[lum(a),lum(b)].sort((p,q)=>q-p);return (x+.05)/(y+.05)};
+// The same colour, darker on the light page or lighter on the dark one until it stands out: used for outlines and rings
+const edge=(h,dark)=>{const back=dark?'0c2117':'eef6f0',to=dark?255:0;let c=h;for(let k=.05;contrast(c,back)<3&&k<=1;k+=.05)c=[0,2,4].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*(1-k)+to*k).toString(16).padStart(2,'0')).join('');return c};
+const dim=([r,g,b])=>[.367*r+.861*g-.228*b,.28*r+.673*g+.047*b,-.012*r+.043*g+.969*b].map(v=>Math.max(0,v)); // as seen with red-green colour blindness
+const gap=(a,b)=>{const d=f=>Math.hypot(...lab(f(rgb(a))).map((v,i)=>v-lab(f(rgb(b)))[i]))*100;return Math.min(d(x=>x)/20,d(dim)/10)};
+const kits=(a,b)=>{const A=KIT[a].split(' '),B=KIT[b].split(' '),score=(x,y)=>Math.min(gap(x,y),gap(edge(x,0),edge(y,0)),gap(edge(x,1),edge(y,1)));let best=[-1];
+  for(const [x,y] of [...B.map(y=>[A[0],y]),...A.slice(1).flatMap(x=>B.map(y=>[x,y]))]){const s=score(x,y);if(s>=1)return [x,y];if(s>best[0])best=[s,x,y]}return best.slice(1)};
 const matchFacts=(box,m,f)=>{
-  const home=m.venue==='Home',us=home?f.home_stats:f.away_stats,them=home?f.away_stats:f.home_stats,T=[current,m.opponent],C=['var(--us)','var(--them)'],p=mk('mi',mk('',box));
+  const home=m.venue==='Home',us=home?f.home_stats:f.away_stats,them=home?f.away_stats:f.home_stats,T=[current,m.opponent],C=['var(--us)','var(--them)'],E=['var(--us-e)','var(--them-e)'],p=mk('mi',mk('',box));
+  kits(...T).forEach((c,i)=>{const n=i?'--them':'--us';p.style.setProperty(n+'-f','#'+c);p.style.setProperty(n+'-n','#'+(contrast(c,'0c2117')<2?edge(c,1):c)); // navy and black fills turn lighter in dark mode
+    p.style.setProperty(n+'-l','#'+edge(c,0));p.style.setProperty(n+'-d','#'+edge(c,1))});
+  const paint=(e,k)=>{e.style.setProperty('--c',C[k]);e.style.setProperty('--e',E[k])};
   const ball=us.possession-50,shots=us.shots-them.shots,A=ball&&T[ball>0?0:1]+' had more of the ball ('+Math.max(us.possession,them.possession)+'%)',S=Math.max(us.shots,them.shots)+' to '+Math.min(us.shots,them.shots);
   const say=document.createElement('p');say.className='say';p.append(say);
   say.textContent=(!ball?'The teams shared the ball equally':A)+(!shots?' and both teams had '+us.shots+' shots.':ball&&(ball>0)===(shots>0)?' and more shots, '+S+'.':(ball?', but ':', and ')+T[shots>0?0:1]+' had more shots, '+S+'.');
-  const vs=mk('vs',p);T.forEach((t,i)=>{const s=document.createElement('span');s.textContent=t;s.style.setProperty('--c',C[i]);vs.append(s)});
+  const vs=mk('vs',p);T.forEach((t,i)=>{const s=document.createElement('span');s.textContent=t;paint(s,i);s.prepend(crest(t,'34px'));vs.append(s)});
   const tl=mk('tl',p),at=x=>Math.min(90,parseInt(x,10))/90*100+'%';tl.setAttribute('aria-hidden','true');tl.append(document.createElement('b'));tl.firstChild.style.left='50%';
-  f.events.forEach(e=>{const i=document.createElement('i'),k=e.team===current?0:1;i.className=(k?'dn':'up')+(e.type==='red'?' red':'');i.style.left=at(e.minute);i.style.setProperty('--c',C[k]);tl.append(i)});
+  f.events.forEach(e=>{const i=document.createElement('i'),k=e.team===current?0:1;i.className=(k?'dn':'up')+(e.type==='red'?' red':'');i.style.left=at(e.minute);paint(i,k);tl.append(i)});
   const tx=mk('tx',p);tx.setAttribute('aria-hidden','true');['Kick-off','Half-time','Full time'].forEach(x=>{const s=document.createElement('span');s.textContent=x;tx.append(s)});
   const ev=mk('ev',p);if(!f.events.length)ev.textContent='No goals and no red cards.';
-  f.events.forEach(e=>{const r=mk('',ev),t=document.createElement('b'),w=document.createElement('span'),s=document.createElement('small');t.textContent=e.minute+'\u2032';w.style.setProperty('--c',C[e.team===current?0:1]);w.textContent=e.player;
+  f.events.forEach(e=>{const r=mk('',ev),t=document.createElement('b'),w=document.createElement('span'),s=document.createElement('small');t.textContent=e.minute+'\u2032';w.textContent=e.player;w.prepend(crest(e.team,'24px'));
     s.textContent=e.type==='red'?', red card':e.how?', '+e.how+(e.how==='own goal'?', for '+e.team:''):e.assist?', assist by '+e.assist:'';w.append(s);r.append(t,w)});
   const g=mk('mg',p),l=mk('',g),rr=mk('',g),h=(q,t)=>{const x=document.createElement('h3');x.textContent=t;q.append(x)};
   h(l,'Key numbers');[['Possession','possession','%'],['Shots','shots',''],['Shots on target','on_target',''],['Passes completed','pass_pct','%'],['Corners','corners',''],['Fouls','fouls',''],['Saves','saves','']].forEach(([n,k,u])=>{
     const r=mk('sr',l),a=document.createElement('b'),c=document.createElement('span'),b=document.createElement('b'),t=mk('',r);a.textContent=us[k]+u;c.textContent=n;b.textContent=them[k]+u;r.prepend(a,c,b);
-    [us[k],them[k]].forEach((v,i)=>{const x=document.createElement('i');x.style.setProperty('--c',C[i]);x.style.flexGrow=us[k]+them[k]?v:1;if(!(us[k]+them[k]))x.style.opacity=.25;t.append(x)})});
+    [us[k],them[k]].forEach((v,i)=>{const x=document.createElement('i');paint(x,i);x.style.flexGrow=us[k]+them[k]?v:1;if(!(us[k]+them[k]))x.style.opacity=.25;t.append(x)})});
   h(rr,'Where the shots came from');
   const v=vec(rr,'svg',{class:'sm',viewBox:'-2 -2 109 72',role:'img','aria-label':'Shot map: '+T[0]+' '+us.shots+' shots, '+T[1]+' '+them.shots+' shots'});
   vec(v,'rect',{x:-2,y:-2,width:109,height:72,fill:'var(--bg)'});
   vec(v,'path',{d:'M0 0H105V68H0ZM52.5 0V68M0 13.8H16.5V54.2H0M105 13.8H88.5V54.2H105M0 24.8H5.5V43.2H0M105 24.8H99.5V43.2H105M43.35 34a9.15 9.15 0 1 0 18.3 0a9.15 9.15 0 1 0-18.3 0',fill:'none',stroke:'var(--mut)','stroke-width':.4,opacity:.7});
   [...f.shots].sort((a,b)=>a[3]-b[3]).forEach(([h,x,y,goal])=>{const k=(h===1)===home?0:1,X=(k?100-x:x)*1.05,Y=(k?y:100-y)*.68; // each side shoots at its own end
-    vec(v,'circle',{cx:X.toFixed(1),cy:Y.toFixed(1),r:goal?1.9:1.3,fill:goal?C[k]:'none',stroke:goal?'var(--bg)':C[k],'stroke-width':goal?.4:.55})});
+    vec(v,'circle',{cx:X.toFixed(1),cy:Y.toFixed(1),r:goal?1.9:1.3,fill:goal?C[k]:'none',stroke:E[k],'stroke-width':goal?.5:.55})});
   const cap=document.createElement('p');cap.className='cap';cap.textContent='Each circle is a shot, and filled circles are goals. '+T[0]+' shoot to the right and '+T[1]+' to the left. Numbers from ESPN.';rr.append(cap)};
 part('tresults',el=>{const d=dash.data('facts'),all=d.status==='ok'?d.data:[];of('matches').filter(m=>m.gf!=null).forEach(m=>{
   const w=mk('mw',el),r=match(w,m,'rs'),h=m.venue==='Home',f=all.find(f=>f.matchday===m.matchday&&f.home===(h?current:m.opponent)&&f.away===(h?m.opponent:current));
