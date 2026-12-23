@@ -56,6 +56,11 @@
 .cl .c3 tr>:nth-child(4){box-shadow:inset 2px 0 var(--bar),inset -2px 0 var(--bar)}
 .cl .c4 tr>:nth-child(5){box-shadow:inset 2px 0 var(--bar),inset -2px 0 var(--bar)}
 .cl .c5 tr>:nth-child(6){box-shadow:inset 2px 0 var(--bar),inset -2px 0 var(--bar)}
+.cl .so{width:26px;height:32px;padding:0;margin:0 -4px 0 2px;border:0;border-radius:6px;background:none;color:var(--mut);cursor:pointer;vertical-align:middle}
+.cl .so svg{display:block;width:12px;height:18px;margin:auto}.cl .so path{opacity:.4}
+.cl .so:hover{background:color-mix(in srgb,var(--bar) 18%,transparent)}.cl .so:focus-visible{outline:3px solid var(--bar);outline-offset:-1px}
+.cl [aria-sort] .so{color:var(--bar)}.cl [aria-sort=ascending] .up,.cl [aria-sort=descending] .dn{opacity:1}
+.cl th:first-child,.cl td:first-child{position:sticky;left:0;z-index:1;background:var(--bg)}
 .cl .wrap{overflow-x:auto;margin-top:22px}
 .cl table{width:100%;border-collapse:separate;border-spacing:0 2px;font-size:15px;font-variant-numeric:tabular-nums}
 .cl th,.cl td{text-align:center;padding:6px 8px;white-space:nowrap}
@@ -87,9 +92,9 @@
 </div></section>
 <section id="stages"><div class="in">
 <h2>How Far Each Team Gets</h2>
-<p class="mut">Each number is the share of simulated seasons in which the team got at least that far. A stronger colour means a better chance. All 36 teams, best title chance first. Hover over a column title, or tap it, to see what it means.</p>
+<p class="mut">Each number is the share of simulated seasons in which the team got at least that far. A stronger colour means a better chance. All 36 teams, best title chance first. Hover over a column title, or tap it, to see what it means. Press the arrows beside it to sort.</p>
 <div class="tw">
-<div class="wrap"><table data-source="chances" data-row-key="team"><thead><tr><th data-field="team">Team</th><th data-field="win" tabindex="0" aria-describedby="def-1">Win</th><th data-field="final" tabindex="0" aria-describedby="def-2">Final</th><th data-field="semi" tabindex="0" aria-describedby="def-3">Semi-final</th><th data-field="last16" tabindex="0" aria-describedby="def-4">Last 16</th><th data-field="top8" tabindex="0" aria-describedby="def-5">Top eight</th></tr></thead><tbody data-draw="rows"></tbody></table></div>
+<div class="wrap"><table data-source="chances" data-row-key="team"><thead><tr><th data-field="team">Team<button class="so" type="button" aria-label="Sort by Team"><svg viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><path class="up" d="M6 1 11 7H1Z"></path><path class="dn" d="M6 17 1 11H11Z"></path></svg></button></th><th data-field="win" tabindex="0" aria-describedby="def-1" aria-sort="descending">Win<button class="so" type="button" aria-label="Sort by Win"><svg viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><path class="up" d="M6 1 11 7H1Z"></path><path class="dn" d="M6 17 1 11H11Z"></path></svg></button></th><th data-field="final" tabindex="0" aria-describedby="def-2">Final<button class="so" type="button" aria-label="Sort by Final"><svg viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><path class="up" d="M6 1 11 7H1Z"></path><path class="dn" d="M6 17 1 11H11Z"></path></svg></button></th><th data-field="semi" tabindex="0" aria-describedby="def-3">Semi-final<button class="so" type="button" aria-label="Sort by Semi-final"><svg viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><path class="up" d="M6 1 11 7H1Z"></path><path class="dn" d="M6 17 1 11H11Z"></path></svg></button></th><th data-field="last16" tabindex="0" aria-describedby="def-4">Last 16<button class="so" type="button" aria-label="Sort by Last 16"><svg viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><path class="up" d="M6 1 11 7H1Z"></path><path class="dn" d="M6 17 1 11H11Z"></path></svg></button></th><th data-field="top8" tabindex="0" aria-describedby="def-5">Top eight<button class="so" type="button" aria-label="Sort by Top eight"><svg viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><path class="up" d="M6 1 11 7H1Z"></path><path class="dn" d="M6 17 1 11H11Z"></path></svg></button></th></tr></thead><tbody data-draw="rows"></tbody></table></div>
 <div class="def" id="def-1" role="tooltip" hidden=""><b>Win</b> Lifts the trophy, by winning the final on 5 June.</div>
 <div class="def" id="def-2" role="tooltip" hidden=""><b>Final</b> Reaches the final, win or lose.</div>
 <div class="def" id="def-3" role="tooltip" hidden=""><b>Semi-final</b> Reaches the last four.</div>
@@ -113,7 +118,8 @@ const ROWS=[{"team":"PSG","win":20.5,"final":35.56,"semi":57.13,"last16":99.68,"
 const dash={made:{},
   calc(id,c){this.made[id]=c.fn(ROWS)},
   data(id){return {status:'ok',data:id in this.made?this.made[id]:ROWS}},
-  draw(name,fn){document.querySelectorAll('[data-draw="'+name+'"]').forEach(fn)}};
+  drawings:{},
+  draw(name,fn){if(fn)this.drawings[name]=fn;document.querySelectorAll('[data-draw="'+name+'"]').forEach(el=>this.drawings[name](el))}};
 </script>
 <script>
 // Light and dark mode: starts on the reader's own setting, then remembers the button
@@ -131,7 +137,7 @@ document.querySelectorAll('.tw').forEach(tw=>{
   const table=tw.querySelector('table'),tips=tw.querySelectorAll('.def');if(!table)return;
   const hide=()=>{tips.forEach(t=>{t.hidden=true});table.className=''};
   const show=e=>{
-    const c=e.target.closest('th'),n=c?c.cellIndex:0;hide();
+    const c=e.target.closest('.so')?null:e.target.closest('th'),n=c?c.cellIndex:0;hide();
     const t=tw.querySelector('#def-'+n);if(!n||!t)return;
     t.hidden=false;table.className='c'+n;
     const a=tw.getBoundingClientRect(),b=c.getBoundingClientRect();
@@ -179,9 +185,18 @@ dash.draw('bars',el=>{
   });
   el.append(tip);
 });
+// Sorting: numbers start highest first, names start A to Z, and a second press reverses it
+let sortBy='win',up=false;
+document.querySelectorAll('.so').forEach(b=>b.addEventListener('click',()=>{
+  const th=b.closest('th'),f=th.dataset.field;
+  up=f===sortBy?!up:f==='team';sortBy=f;
+  th.parentNode.querySelectorAll('th').forEach(h=>{if(h===th)h.setAttribute('aria-sort',up?'ascending':'descending');else h.removeAttribute('aria-sort')});
+  dash.draw('rows');
+}));
+const sorted=rows=>{const by=[...rows].sort((a,b)=>sortBy==='team'?b.team.localeCompare(a.team):b[sortBy]-a[sortBy]);return up?by.reverse():by};
 dash.draw('rows',el=>{
   const d=dash.data('chances');el.replaceChildren();if(d.status!=='ok')return;
-  d.data.forEach(r=>{const tr=document.createElement('tr');tr.dataset.key=encodeURIComponent(r.team);
+  sorted(d.data).forEach(r=>{const tr=document.createElement('tr');tr.dataset.key=encodeURIComponent(r.team);
     ['team','win','final','semi','last16','top8'].forEach(k=>{const td=document.createElement('td');
       if(k==='team'){const w=mk('tm',td);w.append(crest(r.team,'32px'));mk('',w,r.team)}
       else{const v=Number(r[k]);td.textContent=pct(v);td.style.background='color-mix(in srgb,var(--bar) '+Math.round(v*.42)+'%,transparent)'}
