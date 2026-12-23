@@ -3,4 +3,6 @@ Title chances for all 36 teams, from 200,000 simulations of the rest of the seas
 
 Website: https://trevorreed6510.github.io/champions-league-2027/
 
+Squads come from the clubs' English Wikipedia pages (CC BY-SA 4.0).
+
 Not affiliated with UEFA or any club. Club crests belong to their owners.
