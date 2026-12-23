@@ -65,6 +65,8 @@
 .cl .go:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
 .cl .st,.cl .row,.cl #stages tbody tr{cursor:pointer}.cl .st:hover .go,.cl .row:hover .go,.cl tr:hover .go,.cl .go:hover{text-decoration-color:currentColor}
 .cl .back svg{width:16px;height:16px}
+.cl .ars{display:flex;gap:8px;margin:0 auto}.cl .ar{width:44px;padding:0;justify-content:center}
+@media (max-width:640px){.cl .tm3{width:44px;padding:0;justify-content:center}.cl .tm3>span{font-size:0;gap:0}}
 .cl .th{display:flex;align-items:center;gap:clamp(14px,3vw,28px);margin:28px 0 26px}
 .cl .th>span{flex:none}.cl .th h1{margin:0 0 4px}.cl h1:focus{outline:none}.cl .hero .th p:last-child{margin:0}
 .cl .hero.tv{background:linear-gradient(180deg,var(--hero2),var(--hero) 78%,#0f6b3c 78%);border-bottom:3px solid #fff;overflow:visible}.cl .th [data-draw=tcrest]{position:relative;z-index:5;pointer-events:none}
@@ -253,7 +255,8 @@
 <div id="team" hidden="">
 <header class="hero tv"><div class="in">
 <div class="bar1"><button class="tg back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4 7 12l8 8"></path></svg>All teams</button>
-<button class="tg" type="button"><span class="l1"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"></path></svg>Dark mode</span><span class="d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"></path></svg>Light mode</span></button></div>
+<span class="ars" data-draw="tnav" data-source="teams"></span>
+<button class="tg tm3" type="button"><span class="l1"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"></path></svg>Dark mode</span><span class="d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"></path></svg>Light mode</span></button></div>
 <div class="th"><span data-draw="tcrest"></span><div><h1 tabindex="-1" data-draw="tname" data-source="teams" data-field="team"></h1><p data-draw="tplace" data-source="teams"></p></div></div>
 <div class="facts" data-draw="tfacts" data-source="teams"></div>
 </div></header>
@@ -480,12 +483,17 @@ deeper('dpast','past',(el,p)=>[...p].reverse().forEach(r=>{const tr=document.cre
   const club=(t,v)=>{const w=document.createElement('div');w.className='tm2';const c=crest(t,'28px');if(!ORDER.includes(t))c.style.visibility='hidden';w.append(c);const n=document.createElement('span');n.className='nm';n.textContent=t+(v!=null?', '+one(v):'');w.append(n);return w};
   td(r.season);td(club(r.winner));td(one(r.chance));td(r.rank===1?'1st':nth(r.rank));td(club(r.favourite,r.favourite_chance)).className='fv';el.append(tr)}));
 // Team pages: the same page swaps its contents, so it works inside Claude too. On the website each team also has its own address.
-const home=document.getElementById('home'),view=document.getElementById('team'),PARTS=['tcrest','tname','tplace','tfacts','tfar','tnext','tresults','tshape','tpitch','tsquad','tsource','tcard'];
+const home=document.getElementById('home'),view=document.getElementById('team'),PARTS=['tnav','tcrest','tname','tplace','tfacts','tfar','tnext','tresults','tshape','tpitch','tsquad','tsource','tcard'];
 let current=null,opener=null;
 const of=id=>{const d=dash.data(id);return d.status==='ok'?d.data.filter(r=>r.team===current):[]};
 // Entrances play once per visit, not on every redraw
 let seen={};const fresh=n=>!calm()&&!seen[n]&&(seen[n]=true);
 const part=(name,fn)=>dash.draw(name,el=>{el.replaceChildren();if(current)fn(el)});
+// Arrows to the teams just above and below in the league table, going round at the ends
+part('tnav',el=>{const d=dash.data('teams');if(d.status!=='ok')return;const all=[...d.data].sort((a,b)=>a.position-b.position),at=all.findIndex(t=>t.team===current);if(at<0)return;
+  [['Previous',-1,'M15 4 7 12l8 8'],['Next',1,'M9 4l8 8-8 8']].forEach(([n,step,path])=>{const t=all[(at+step+all.length)%all.length].team,b=document.createElement('button'),NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg'),l=document.createElementNS(NS,'path');
+    b.type='button';b.className='tg ar';b.dataset.team=t;b.dataset.step=step;b.title=n+': '+t;b.setAttribute('aria-label',n+' team: '+t);
+    Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}).forEach(([k,v])=>s.setAttribute(k,v));l.setAttribute('d',path);s.append(l);b.append(s);el.append(b)})});
 part('tcrest',el=>el.append(crest(current,'clamp(72px,12vw,116px)')));
 part('tname',el=>{el.textContent=current});
 part('tplace',el=>of('teams').forEach(t=>{el.textContent=nth(t.position)+' of 36 in the league table with '+t.points+' point'+(t.points===1?'':'s')+' after '+t.played+' matches'}));
@@ -617,7 +625,7 @@ const show=(team,from)=>{
     scrollTo(0,homeY);if(b){const q=b.getBoundingClientRect();if(q.top<0||q.bottom>innerHeight)b.scrollIntoView({block:'center'});b.focus({preventScroll:true})}else document.getElementById('top').focus({preventScroll:true});
     settle(home);if(b)markPlace(b.closest('tr,.row,.st'))}
 };
-const visit=(team,from)=>{if(dash.site&&team!==current)history.pushState(null,'',team?'#'+encodeURIComponent(team):location.pathname+location.search);show(team,from)};
+const visit=(team,from,swap)=>{if(dash.site&&team!==current)history[swap?'replaceState':'pushState'](null,'',team?'#'+encodeURIComponent(team):location.pathname+location.search);show(team,from)};
 if(dash.site){
   // A reload keeps the reader's place, here and on the main page behind a team
   history.scrollRestoration='manual';addEventListener('pagehide',()=>{try{sessionStorage.setItem('cl-place',JSON.stringify([location.hash,scrollY,homeY]))}catch(e){}});
@@ -626,6 +634,7 @@ if(dash.site){
   if(place&&how&&how.type!=='navigate'&&place[0]===location.hash){homeY=place[2];scrollTo(0,place[1])}}
 document.addEventListener('click',e=>{
   if(e.target.closest('.back'))return visit(null);
+  const ar=e.target.closest('.ar');if(ar){const step=ar.dataset.step;visit(ar.dataset.team,null,true);return view.querySelector('.ar[data-step="'+step+'"]').focus({preventScroll:true})} // stays under the finger, and the browser's back button still leaves the team pages
   if(String(getSelection())&&!e.target.closest('.go'))return;
   const box=e.target.closest('.go')||e.target.closest('#home .st,#home .row,#stages tbody tr');if(!box)return;
   const team=(box.matches('.go')?box:box.querySelector('.go')).dataset.team,where=box.closest('.steps,.bars,tbody');
