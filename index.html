@@ -56,6 +56,7 @@
 .cl .c3 tr>:nth-child(4){box-shadow:inset 2px 0 var(--bar),inset -2px 0 var(--bar)}
 .cl .c4 tr>:nth-child(5){box-shadow:inset 2px 0 var(--bar),inset -2px 0 var(--bar)}
 .cl .c5 tr>:nth-child(6){box-shadow:inset 2px 0 var(--bar),inset -2px 0 var(--bar)}
+.cl .ow{display:flex;align-items:center;justify-content:center;gap:8px;text-align:left;line-height:1.2;font-weight:600}.cl .nm{font-size:13px;font-weight:400}
 .cl .so{width:26px;height:32px;padding:0;margin:0 -4px 0 2px;border:0;border-radius:6px;background:none;color:var(--mut);cursor:pointer;vertical-align:middle}
 .cl .so svg{display:block;width:12px;height:18px;margin:auto}.cl .so path{opacity:.4}
 .cl .so:hover{background:color-mix(in srgb,var(--bar) 18%,transparent)}.cl .so:focus-visible{outline:3px solid var(--bar);outline-offset:-1px}
@@ -92,9 +93,9 @@
 </div></section>
 <section id="stages"><div class="in">
 <h2>How Far Each Team Gets</h2>
-<p class="mut">Each number is the share of simulated seasons in which the team got at least that far. A stronger colour means a better chance. All 36 teams, best title chance first. Hover over a column title, or tap it, to see what it means. Press the arrows beside it to sort.</p>
+<p class="mut">Each number is the share of simulated seasons in which the team got at least that far. A stronger colour means a better chance. All 36 teams, best title chance first. Hover over a column title, or tap it, to see what it means. Press its arrows to sort that column on its own, with each number's team shown beside it. Sort by Team to line the rows up again.</p>
 <div class="tw">
-<div class="wrap"><table data-source="chances" data-row-key="team"><thead><tr><th data-field="team">Team<button class="so" type="button" aria-label="Sort by Team"><svg viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><path class="up" d="M6 1 11 7H1Z"></path><path class="dn" d="M6 17 1 11H11Z"></path></svg></button></th><th data-field="win" tabindex="0" aria-describedby="def-1" aria-sort="descending">Win<button class="so" type="button" aria-label="Sort by Win"><svg viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><path class="up" d="M6 1 11 7H1Z"></path><path class="dn" d="M6 17 1 11H11Z"></path></svg></button></th><th data-field="final" tabindex="0" aria-describedby="def-2">Final<button class="so" type="button" aria-label="Sort by Final"><svg viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><path class="up" d="M6 1 11 7H1Z"></path><path class="dn" d="M6 17 1 11H11Z"></path></svg></button></th><th data-field="semi" tabindex="0" aria-describedby="def-3">Semi-final<button class="so" type="button" aria-label="Sort by Semi-final"><svg viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><path class="up" d="M6 1 11 7H1Z"></path><path class="dn" d="M6 17 1 11H11Z"></path></svg></button></th><th data-field="last16" tabindex="0" aria-describedby="def-4">Last 16<button class="so" type="button" aria-label="Sort by Last 16"><svg viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><path class="up" d="M6 1 11 7H1Z"></path><path class="dn" d="M6 17 1 11H11Z"></path></svg></button></th><th data-field="top8" tabindex="0" aria-describedby="def-5">Top eight<button class="so" type="button" aria-label="Sort by Top eight"><svg viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><path class="up" d="M6 1 11 7H1Z"></path><path class="dn" d="M6 17 1 11H11Z"></path></svg></button></th></tr></thead><tbody data-draw="rows"></tbody></table></div>
+<div class="wrap"><table><thead><tr><th data-sort="team">Team<button class="so" type="button" aria-label="Sort by Team"><svg viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><path class="up" d="M6 1 11 7H1Z"></path><path class="dn" d="M6 17 1 11H11Z"></path></svg></button></th><th data-sort="win" tabindex="0" aria-describedby="def-1" aria-sort="descending">Win<button class="so" type="button" aria-label="Sort by Win"><svg viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><path class="up" d="M6 1 11 7H1Z"></path><path class="dn" d="M6 17 1 11H11Z"></path></svg></button></th><th data-sort="final" tabindex="0" aria-describedby="def-2">Final<button class="so" type="button" aria-label="Sort by Final"><svg viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><path class="up" d="M6 1 11 7H1Z"></path><path class="dn" d="M6 17 1 11H11Z"></path></svg></button></th><th data-sort="semi" tabindex="0" aria-describedby="def-3">Semi-final<button class="so" type="button" aria-label="Sort by Semi-final"><svg viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><path class="up" d="M6 1 11 7H1Z"></path><path class="dn" d="M6 17 1 11H11Z"></path></svg></button></th><th data-sort="last16" tabindex="0" aria-describedby="def-4">Last 16<button class="so" type="button" aria-label="Sort by Last 16"><svg viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><path class="up" d="M6 1 11 7H1Z"></path><path class="dn" d="M6 17 1 11H11Z"></path></svg></button></th><th data-sort="top8" tabindex="0" aria-describedby="def-5">Top eight<button class="so" type="button" aria-label="Sort by Top eight"><svg viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><path class="up" d="M6 1 11 7H1Z"></path><path class="dn" d="M6 17 1 11H11Z"></path></svg></button></th></tr></thead><tbody data-draw="rows"></tbody></table></div>
 <div class="def" id="def-1" role="tooltip" hidden=""><b>Win</b> Lifts the trophy, by winning the final on 5 June.</div>
 <div class="def" id="def-2" role="tooltip" hidden=""><b>Final</b> Reaches the final, win or lose.</div>
 <div class="def" id="def-3" role="tooltip" hidden=""><b>Semi-final</b> Reaches the last four.</div>
@@ -185,22 +186,31 @@ dash.draw('bars',el=>{
   });
   el.append(tip);
 });
-// Sorting: numbers start highest first, names start A to Z, and a second press reverses it
-let sortBy='win',up=false;
+// Sorting: each number column sorts on its own, and its cells then name their team. Team sorts whole rows and lines them up again.
+let names=null,own={win:false};
+const press=f=>{
+  if(f==='team'){names=names===null?true:names?false:null;own=names===null?{win:false}:{}}
+  else own[f]=f in own?!own[f]:false;
+};
 document.querySelectorAll('.so').forEach(b=>b.addEventListener('click',()=>{
-  const th=b.closest('th'),f=th.dataset.field;
-  up=f===sortBy?!up:f==='team';sortBy=f;
-  th.parentNode.querySelectorAll('th').forEach(h=>{if(h===th)h.setAttribute('aria-sort',up?'ascending':'descending');else h.removeAttribute('aria-sort')});
+  press(b.closest('th').dataset.sort);
+  b.closest('tr').querySelectorAll('th').forEach(h=>{const f=h.dataset.sort,up=f==='team'?names:own[f];
+    if(up==null)h.removeAttribute('aria-sort');else h.setAttribute('aria-sort',up?'ascending':'descending')});
   dash.draw('rows');
 }));
-const sorted=rows=>{const by=[...rows].sort((a,b)=>sortBy==='team'?b.team.localeCompare(a.team):b[sortBy]-a[sortBy]);return up?by.reverse():by};
+const order=(rows,val,up)=>{const by=[...rows].sort((a,b)=>val(b)>val(a)?1:val(b)<val(a)?-1:0);return up?by.reverse():by};
 dash.draw('rows',el=>{
   const d=dash.data('chances');el.replaceChildren();if(d.status!=='ok')return;
-  sorted(d.data).forEach(r=>{const tr=document.createElement('tr');tr.dataset.key=encodeURIComponent(r.team);
-    ['team','win','final','semi','last16','top8'].forEach(k=>{const td=document.createElement('td');
-      if(k==='team'){const w=mk('tm',td);w.append(crest(r.team,'32px'));mk('',w,r.team)}
-      else{const v=Number(r[k]);td.textContent=pct(v);td.style.background='color-mix(in srgb,var(--bar) '+Math.round(v*.42)+'%,transparent)'}
-      tr.append(td)});el.append(tr)});
+  const base=names===null?[...d.data]:[...d.data].sort((a,b)=>a.team.localeCompare(b.team)*(names?1:-1));
+  const cols={};['win','final','semi','last16','top8'].forEach(k=>{cols[k]=k in own?order(d.data,r=>Number(r[k]),own[k]):base});
+  const span=(p,k,r,text)=>{const s=document.createElement('span');s.textContent=text;s.dataset.source='chances';s.dataset.field=k;s.dataset.where='team='+encodeURIComponent(r.team);p.append(s)};
+  base.forEach((b,i)=>{const tr=document.createElement('tr');
+    const t=document.createElement('td'),w=mk('tm',t);w.append(crest(b.team,'32px'));span(mk('',w),'team',b,b.team);tr.append(t);
+    Object.keys(cols).forEach(k=>{const r=cols[k][i],v=Number(r[k]),td=document.createElement('td');
+      if(cols[k].some((x,n)=>x!==base[n])){const o=mk('ow',td);o.append(crest(r.team,'26px'));const x=mk('',o);span(x,k,r,pct(v));mk('nm',x,r.team)}
+      else span(td,k,r,pct(v));
+      td.style.background='color-mix(in srgb,var(--bar) '+Math.round(v*.42)+'%,transparent)';tr.append(td)});
+    el.append(tr)});
 });
 </script>
 </body>
