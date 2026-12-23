@@ -87,7 +87,7 @@
 .cl .board .pl{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;margin:0;padding:6px 0;line-height:1.3;font-weight:600}.cl .board .pl::before{display:none}.cl .board .sq ul{margin:0}
 .cl .board .pl small{color:#c4dccb}.cl .num{display:grid;place-items:center;height:32px;background:#fff;color:#0a2417;font-weight:750;font-size:15px;font-variant-numeric:tabular-nums;clip-path:polygon(28% 0,72% 0,100% 20%,90% 42%,82% 36%,82% 100%,18% 100%,18% 36%,10% 42%,0 20%)}
 .cl .board.tvs{padding-bottom:clamp(32px,5vw,56px)}.cl .board a{color:#fff}
-.cl #home{position:relative}.cl .conf{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}.cl .conf canvas{position:absolute;left:0;top:0}
+.cl .conf{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}.cl .conf canvas{position:absolute;left:0;top:0}
 @media print{.cl .conf{display:none}}
 .cl .wait .b{transform:scaleX(0)}.cl .wait .tick{opacity:0}
 @media print{.cl .wait .b,.cl .pre h2::after{transform:none}.cl .wait .tick{opacity:1}.cl .pre .run{clip-path:none}}
@@ -136,6 +136,7 @@
 <div class="cl">
 <div id="home">
 <header class="hero">
+<div class="conf" data-draw="confetti" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c9" stop-opacity=".34"></stop><stop offset="1" stop-color="#fff3c9" stop-opacity="0"></stop></linearGradient><symbol id="soccer" viewBox="0 0 28 28"><circle cx="14" cy="14" r="13.2" fill="#fff" stroke="#0a1a12" stroke-width="1.4"></circle><path fill="#0a1a12" d="M14 8.6 19.1 12.3 17.2 18.4H10.8L8.9 12.3ZM14 1 17.6 2.6 14 5.2 10.4 2.6ZM26.6 11.5 26.2 16 23 13 24 9.2ZM22.4 23.6 18.6 26 18.8 21.9 22.6 20.5ZM5.6 23.6 9.4 26 9.2 21.9 5.4 20.5ZM1.4 11.5 1.8 16 5 13 4 9.2Z"></path><path stroke="#0a1a12" stroke-width="1.1" d="M14 5V8.6M19.1 12.3 23 13M17.2 18.4 18.8 21.9M10.8 18.4 9.2 21.9M8.9 12.3 5 13"></path></symbol></defs></svg>
 <div class="in">
 <div class="bar1"><span>Champions League 2026/27</span>
@@ -180,7 +181,6 @@
 </div>
 <svg class="tac" viewBox="0 0 1200 130" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M0 124H1200M600 124V60M480 124A120 74 0 0 1 720 124" opacity=".55"></path><path d="M461 31l18 18m0-18-18 18M551 77l18 18m0-18-18 18M681 21l18 18m0-18-18 18M241 61l18 18m0-18-18 18M951 75l18 18m0-18-18 18"></path><circle cx="520" cy="66" r="10"></circle><circle cx="640" cy="94" r="10"></circle><circle cx="370" cy="96" r="10"></circle><circle cx="840" cy="46" r="10"></circle><g class="run"><path d="M536 60C590 18 640 60 672 82S740 88 774 58" stroke-dasharray="10 10"></path><path d="M762 58 776 56 773 70"></path></g></svg>
 </section>
-<div class="conf" data-draw="confetti" aria-hidden="true"></div>
 </div>
 <div id="team" hidden="">
 <header class="hero tv"><div class="in">
@@ -261,67 +261,29 @@ const mk=(c,p,t)=>{const e=document.createElement('div');e.className=c;if(t!=nul
 const go=(team,p)=>{const b=document.createElement('button');b.type='button';b.className='go';b.dataset.team=team;b.textContent=team;p.append(b);return b};
 const football=()=>{const n='http://www.w3.org/2000/svg',s=document.createElementNS(n,'svg'),u=document.createElementNS(n,'use');u.setAttribute('href','#soccer');s.append(u);return s};
 const label=(el,rows,odds)=>{el.setAttribute('role','group');el.setAttribute('aria-label','Title chances: '+rows.map(r=>r.team+' '+one(r.win)+(odds&&r.market!=null?' (bookmakers '+one(r.market)+')':'')).join(', '))};
-// Confetti: bursts out of the goal, falls to the bottom of the screen and piles up there. Scrolling down lets the pile
-// fall again, until it comes to rest for good at the bottom of the page. All positions are in page pixels.
+// Confetti: one burst out of the goal that flutters down and fades away before it reaches the bottom of the screen
 dash.draw('confetti',el=>{if(!el.firstChild)el.append(document.createElement('canvas'))});
-let partying=false;
 const party=()=>{
   const el=document.querySelector('.conf'),cv=el&&el.querySelector('canvas'),goal=document.querySelector('.goal');
-  if(partying||!cv||!goal||!el.clientWidth)return;partying=true;
-  const g=cv.getContext('2d'),COL=6,bits=[],rnd=(a,b)=>a+Math.random()*(b-a),SPARE=300;
-  let W,H,dpr,top=0,floor=0,pile,last=0,running=false,wide;
-  const size=()=>{
-    const old=W;W=el.clientWidth;wide=innerWidth;dpr=Math.min(2,devicePixelRatio||1);H=Math.min(el.clientHeight,innerHeight+2*SPARE);
-    cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';
-    if(old)bits.forEach(b=>{b.x*=W/old});
-    drop();
-  };
-  const drop=()=>{pile=new Float32Array(Math.ceil(W/COL)+1);bits.forEach(b=>{if(b.rest){b.rest=false;b.vy=0;b.wait=rnd(0,.25)}})};
-  const land=b=>{ // slide down to the lowest spot nearby, so it heaps rather than stacks
-    let c=Math.max(0,Math.min(pile.length-1,Math.round(b.x/COL)));
-    for(let i=0;i<60;i++){const l=c?pile[c-1]:1e9,r=c<pile.length-1?pile[c+1]:1e9,n=l<r?c-1:c+1;if(Math.min(l,r)<pile[c]-4)c=n;else break}
-    return c};
+  if(!cv||!goal||!el.clientWidth)return;
+  const g=cv.getContext('2d'),rnd=(a,b)=>a+Math.random()*(b-a),dpr=Math.min(2,devicePixelRatio||1),W=el.clientWidth,H=el.clientHeight;
+  cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';
+  const box=el.getBoundingClientRect(),q=goal.getBoundingClientRect(),x=q.left-box.left+q.width*.5,y=q.top-box.top+q.height*.4,reach=Math.min(1,W/1100);
+  const bits=Array.from({length:Math.round(Math.min(420,Math.max(200,W*.34)))},(_,i)=>({x,y,vx:rnd(-60,2300)*reach*Math.random()**.5,vy:-rnd(450,2100),wait:rnd(0,.2),life:rnd(1.5,2.7),
+    w:rnd(6,10),h:rnd(8,14),c:['#ffd23f','#2fc476','#4f7cff','#ff5a5f','#ff9445','#b57bff'][i%6],a:rnd(0,6),spin:rnd(-5,5),t:rnd(0,6),turn:rnd(3,8),sway:rnd(1.5,3.5),drag:rnd(2.4,4)}));
+  let last=0;
   const frame=now=>{
-    if(!el.clientWidth){running=false;return} // a team page is open
-    if(innerWidth!==wide)size();
-    const dt=Math.min(.034,(now-last)/1000||.016);last=now;
-    const seen=-el.getBoundingClientRect().top,end=Math.min(el.clientHeight,seen+innerHeight);
-    if(end>floor+1||floor>el.clientHeight){floor=Math.min(el.clientHeight,Math.max(floor,end));drop()}
-    top=Math.max(0,Math.min(el.clientHeight-H,seen-SPARE));cv.style.transform='translateY('+top+'px)';
-    g.setTransform(dpr,0,0,dpr,0,-top*dpr);g.clearRect(0,top,W,H);
-    let moving=0;
+    const dt=Math.min(.034,last?(now-last)/1000:.016);last=now;let left=0;
+    g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
     bits.forEach(b=>{
-      if(!b.rest){
-        moving++;
-        if((b.wait-=dt)>0){if(!b.out)return}
-        else{
-          b.out=true;b.vx*=1-1.6*dt;b.vy+=(620-b.vy*b.drag)*dt;b.t+=dt;
-          b.x+=(b.vx+Math.sin(b.t*b.sway)*34)*dt;b.y+=b.vy*dt;b.a+=b.spin*dt;
-          if(b.x<4||b.x>W-4){b.x=Math.max(4,Math.min(W-4,b.x));b.vx*=-.4}
-          if(b.y<seen-60&&b.vy>0)b.y=seen-rnd(10,60); // keeps up with a fast scroll
-          const c=Math.max(0,Math.min(pile.length-1,Math.round(b.x/COL)));
-          if(b.vy>0&&b.y>=floor-pile[c]-3){const k=land(b);b.x=Math.max(5,Math.min(W-5,k*COL));b.y=floor-pile[k]-3;b.rest=true;b.a=rnd(-.5,.5);
-            for(let j=-1;j<2;j++)if(pile[k+j]!==undefined)pile[k+j]+=j?1.6:3.2}
-        }
-      }
-      if(b.y<top-20||b.y>top+H+20)return;
-      const flip=b.rest?.75:Math.abs(Math.cos(b.t*b.turn))*.9+.1,c=Math.cos(b.a),s=Math.sin(b.a);
-      g.setTransform(dpr*c,dpr*s,-dpr*s*flip,dpr*c*flip,dpr*b.x,dpr*(b.y-top));g.fillStyle=b.c;g.fillRect(-b.w/2,-b.h/2,b.w,b.h);
+      if(b.life<=0)return;left++;if((b.wait-=dt)>0)return;
+      b.life-=dt;b.t+=dt;b.vx*=1-1.6*dt;b.vy+=(520-b.vy*b.drag)*dt;b.x+=(b.vx+Math.sin(b.t*b.sway)*34)*dt;b.y+=b.vy*dt;b.a+=b.spin*dt;
+      const flip=Math.abs(Math.cos(b.t*b.turn))*.9+.1,c=Math.cos(b.a),s=Math.sin(b.a);
+      g.globalAlpha=Math.max(0,Math.min(1,b.life/.6));g.setTransform(dpr*c,dpr*s,-dpr*s*flip,dpr*c*flip,dpr*b.x,dpr*b.y);g.fillStyle=b.c;g.fillRect(-b.w/2,-b.h/2,b.w,b.h);
     });
-    if(moving)requestAnimationFrame(frame);else running=false;
+    if(left&&el.clientWidth)requestAnimationFrame(frame);else cv.width=0;
   };
-  const run=()=>{if(!running&&el.clientWidth){running=true;last=0;requestAnimationFrame(frame)}};
-  size();
-  const box=el.getBoundingClientRect(),q=goal.getBoundingClientRect(),x=q.left-box.left+q.width*.5,y=q.top-box.top+q.height*.4,n=Math.round(Math.min(620,Math.max(240,W*.48))),reach=Math.min(1,W/1100);
-  for(let i=0;i<n;i++){
-    const burst=i<n*.55,b={w:rnd(6,10),h:rnd(8,14),c:['#ffd23f','#2fc476','#4f7cff','#ff5a5f','#ff9445','#b57bff'][i%6],a:rnd(0,6),spin:rnd(-5,5),t:rnd(0,6),turn:rnd(3,8),sway:rnd(1.5,3.5),drag:rnd(2.2,4),rest:false,out:false};
-    if(burst)Object.assign(b,{x,y,vx:rnd(-60,2100)*reach*Math.random()**.5,vy:-rnd(250,1150),wait:rnd(0,.18)});
-    else Object.assign(b,{x:rnd(0,W),y:Math.max(0,-box.top)-20,vx:rnd(-40,40),vy:rnd(40,160),wait:rnd(.3,3.2)});
-    bits.push(b);
-  }
-  document.addEventListener('scroll',run,{capture:true,passive:true});addEventListener('resize',run);
-  new ResizeObserver(run).observe(el); // also wakes it when the reader comes back from a team page
-  run();
+  requestAnimationFrame(frame);
 };
 // Kick-off, once: the lights come up, a ball rolls along the touchline, each favourite rises as it passes, and it ends in the net
 let kicked=false;
