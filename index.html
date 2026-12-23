@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who will win the 2026/27 Champions League?</title>
+<meta name="description" content="Title chances for all 36 teams, from 200,000 simulations of the rest of the season.">
+<meta property="og:title" content="Who will win the 2026/27 Champions League?">
+<meta property="og:description" content="Title chances for all 36 teams, from 200,000 simulations of the rest of the season.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231230a8'/%3E%3Cpath d='M8 26V14h5v12zM14 26V6h5v20zM20 26V18h5v8z' fill='%23fff'/%3E%3C/svg%3E">
+<style>body{margin:0}</style>
+<style>
+#dash-root{--dash-gutter:0}
+.cl{--bg:#fff;--ink:#0b1444;--mut:#525b85;--line:#dde1f2;--panel:#fff;--soft:#f1f3fd;--bar:#1f45e0;--mark:#ff5a2b;--hero:#1230a8;--hero2:#071552;--step:#fff;--stepink:#0b1444;color-scheme:light;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font-anthropic-sans,system-ui),system-ui,sans-serif;min-height:100vh}
+.cl.dark{--bg:#080c26;--ink:#f1f3ff;--mut:#a5aed8;--line:#28315f;--panel:#10173c;--soft:#10173c;--bar:#6b90ff;--hero:#10268a;--hero2:#050a2b;--step:#dfe6ff;color-scheme:dark}
+.cl *{box-sizing:border-box;min-width:0}
+.cl .in{max-width:1120px;margin:0 auto;padding:0 max(16px,4vw)}
+.cl .hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(180deg,var(--hero2),var(--hero))}
+.cl .sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cl .hero .in{position:relative;padding-top:20px}
+.cl .bar1{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px}
+.cl .tg{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid #ffffff80;border-radius:22px;background:#ffffff1f;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.cl .tg:hover{background:#ffffff3d}.cl .tg:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.cl .tg svg{width:18px;height:18px}
+.cl .l1,.cl.dark .d1{display:inline-flex;align-items:center;gap:8px}.cl .d1,.cl.dark .l1{display:none}
+.cl h1{font-size:clamp(28px,4.4vw,46px);line-height:1.1;letter-spacing:-.02em;font-weight:750;margin:30px 0 14px;max-width:28ch;text-wrap:balance}
+.cl .hero p{margin:0;max-width:60ch;font-size:17px;color:#e3e9ff}.cl .hero p b{color:#fff}
+.cl .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.4vw,16px);align-items:end;margin-top:30px;min-height:290px}
+.cl .st{text-align:center;font-weight:600;font-size:clamp(13px,1.7vw,17px);line-height:1.2}
+.cl .st .cr{margin:0 auto 8px}
+.cl .blk{margin-top:10px;background:var(--step);color:var(--stepink);border-radius:6px 6px 0 0;padding-top:10px;font-size:clamp(18px,3.4vw,36px);font-weight:750;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cl .cr{display:block;flex:none;width:var(--s);height:var(--s);border-radius:50%;background:#fff;padding:calc(var(--s)*.13)}
+.cl .cr i{display:block;width:100%;height:100%;background-size:600% 600%}
+.cl .steps+p{margin-top:22px}.cl .hero p:last-child{margin-bottom:30px}
+.cl section{padding:clamp(32px,5vw,56px) 0}
+.cl .tint{background:var(--soft)}
+.cl h2{font-size:clamp(22px,3vw,30px);line-height:1.15;letter-spacing:-.01em;font-weight:700;margin:0 0 6px}
+.cl section p{margin:0;max-width:68ch}.cl .mut{color:var(--mut);font-size:15px}
+.cl .key{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:15px;color:var(--mut)}
+.cl .key i{display:inline-block;margin-right:8px;vertical-align:-2px}
+.cl .kb{width:20px;height:12px;border-radius:0 4px 4px 0;background:var(--bar)}.cl .kt{width:4px;height:16px;background:var(--mark)}
+.cl .bars{position:relative;margin:18px 0 14px;min-height:520px}
+.cl .row{display:grid;grid-template-columns:36px clamp(84px,18%,170px) minmax(0,1fr);gap:12px;align-items:center;padding:4px 0;border-radius:6px;font-weight:550}
+.cl .row:hover{background:color-mix(in srgb,var(--bar) 10%,transparent)}
+.cl .track{position:relative;height:22px;margin-right:62px}
+.cl .b{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;background:var(--bar)}
+.cl .tick{position:absolute;top:-4px;bottom:-4px;width:4px;margin-left:-2px;background:var(--mark);outline:2px solid var(--soft)}
+.cl .val{position:absolute;top:-1px;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.cl .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:6px;padding:8px 12px;font-size:14px;z-index:2}
+.cl .tw{position:relative}
+.cl .def{position:absolute;z-index:3;width:min(290px,100%);pointer-events:none;background:var(--ink);color:var(--bg);border-radius:8px;padding:10px 14px;font-size:15px;line-height:1.4}
+.cl .def b{display:block}
+.cl th[tabindex]{cursor:help;text-decoration:underline dotted;text-underline-offset:4px}.cl th[tabindex]:focus-visible{outline:3px solid var(--bar);outline-offset:-3px}
+.cl .c1 tr>:nth-child(2){box-shadow:inset 2px 0 var(--bar),inset -2px 0 var(--bar)}
+.cl .c2 tr>:nth-child(3){box-shadow:inset 2px 0 var(--bar),inset -2px 0 var(--bar)}
+.cl .c3 tr>:nth-child(4){box-shadow:inset 2px 0 var(--bar),inset -2px 0 var(--bar)}
+.cl .c4 tr>:nth-child(5){box-shadow:inset 2px 0 var(--bar),inset -2px 0 var(--bar)}
+.cl .c5 tr>:nth-child(6){box-shadow:inset 2px 0 var(--bar),inset -2px 0 var(--bar)}
+.cl .wrap{overflow-x:auto;margin-top:22px}
+.cl table{width:100%;border-collapse:separate;border-spacing:0 2px;font-size:15px;font-variant-numeric:tabular-nums}
+.cl th,.cl td{text-align:center;padding:6px 8px;white-space:nowrap}
+.cl th{font-weight:600;color:var(--mut);border-bottom:2px solid var(--ink)}
+.cl th:first-child,.cl td:first-child{text-align:left;padding-left:0}
+.cl td:first-child{font-weight:600}.cl .tm{display:flex;align-items:center;gap:10px}
+.cl .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px 56px}
+.cl ul{margin:10px 0 0;padding-left:20px}.cl li{margin:8px 0}.cl li::marker{color:var(--mark)}
+</style>
+</head>
+<body>
+<div class="cl">
+<header class="hero">
+<svg class="sky" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient></defs><g fill="#fff" opacity=".65"><circle cx="810" cy="161" r="0.8"></circle><circle cx="1059" cy="208" r="2.2"></circle><circle cx="769" cy="52" r="0.8"></circle><circle cx="700" cy="211" r="1.6"></circle><circle cx="1099" cy="36" r="1.1"></circle><circle cx="956" cy="280" r="1.6"></circle><circle cx="831" cy="94" r="0.8"></circle><circle cx="824" cy="115" r="0.8"></circle><circle cx="1114" cy="139" r="1.6"></circle><circle cx="789" cy="90" r="1.6"></circle><circle cx="838" cy="196" r="0.8"></circle><circle cx="1122" cy="178" r="2.2"></circle><circle cx="949" cy="133" r="1.1"></circle><circle cx="816" cy="248" r="1.6"></circle><circle cx="735" cy="286" r="1.6"></circle><circle cx="693" cy="155" r="1.6"></circle><circle cx="1124" cy="266" r="1.1"></circle><circle cx="901" cy="222" r="1.6"></circle><circle cx="910" cy="237" r="1.1"></circle><circle cx="809" cy="162" r="1.6"></circle><circle cx="1106" cy="28" r="0.8"></circle><circle cx="713" cy="242" r="1.6"></circle><circle cx="955" cy="279" r="2.2"></circle><circle cx="1048" cy="181" r="1.1"></circle><circle cx="1034" cy="106" r="0.8"></circle><circle cx="901" cy="109" r="2.2"></circle><circle cx="831" cy="100" r="1.6"></circle><circle cx="913" cy="170" r="1.1"></circle><circle cx="1153" cy="171" r="0.8"></circle><circle cx="1119" cy="37" r="1.1"></circle><circle cx="832" cy="127" r="0.8"></circle><circle cx="859" cy="96" r="1.6"></circle><circle cx="925" cy="19" r="0.8"></circle><circle cx="872" cy="48" r="1.6"></circle><circle cx="1066" cy="173" r="0.8"></circle><circle cx="855" cy="153" r="1.6"></circle><circle cx="1184" cy="84" r="2.2"></circle><circle cx="1131" cy="45" r="1.6"></circle><circle cx="1006" cy="104" r="2.2"></circle><circle cx="839" cy="75" r="1.6"></circle><circle cx="885" cy="87" r="1.6"></circle><circle cx="983" cy="10" r="1.6"></circle><circle cx="712" cy="238" r="1.1"></circle><circle cx="876" cy="191" r="1.6"></circle><circle cx="982" cy="55" r="2.2"></circle><circle cx="796" cy="223" r="1.1"></circle><circle cx="748" cy="36" r="0.8"></circle><circle cx="718" cy="92" r="1.1"></circle><circle cx="1000" cy="26" r="2.2"></circle><circle cx="988" cy="133" r="1.6"></circle><circle cx="708" cy="68" r="1.6"></circle><circle cx="1086" cy="215" r="1.1"></circle><circle cx="934" cy="109" r="1.1"></circle><circle cx="914" cy="216" r="2.2"></circle><circle cx="708" cy="118" r="2.2"></circle></g><g fill="url(#beam)"><path d="M90 0 L-120 600 L330 600Z"></path><path d="M1110 0 L880 600 L1330 600Z"></path><path d="M1080 0 L560 600 L820 600Z"></path></g></svg>
+<div class="in">
+<div class="bar1"><span>Champions League 2026/27</span>
+<button class="tg" id="mode" type="button"><span class="l1"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"></path></svg>Dark mode</span><span class="d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"></path></svg>Light mode</span></button></div>
+<h1 id="top">36 Teams, One Very Shiny Trophy:  Who Will Be Crowned Champions of Europe?</h1>
+<div class="steps" id="favourites" data-draw="steps" data-source="chances" data-embeddable=""></div>
+<p>The model gives <span data-draw="lead2">—</span> a <b data-draw="p1" data-source="chances" data-field="win" data-row="0">—</b> chance of winning and <span data-draw="second2">—</span> <b data-draw="p2" data-source="chances" data-field="win" data-row="1">—</b>. That gap is too small to call. These five teams win <b data-draw="five" data-source="topfive">—</b> of the time.</p>
+<p style="font-size:15px;margin-top:8px">After matchday 6, using results and ratings up to 22 December 2026.</p>
+</div>
+</header>
+<section class="tint" id="title-chances" data-embeddable=""><div class="in">
+<h2>Chance of winning the title</h2>
+<div class="key"><span><i class="kb"></i>Model</span><span><i class="kt"></i>Bookmakers (DraftKings, 10 December, margin removed)</span></div>
+<div class="bars" data-draw="bars" data-source="chances"></div>
+<p class="mut">The model doesn't use the odds. They are here as an outside check.</p>
+</div></section>
+<section id="stages"><div class="in">
+<h2>How Far Each Team Gets</h2>
+<p class="mut">Each number is the share of simulated seasons in which the team got at least that far. A stronger colour means a better chance. All 36 teams, best title chance first. Hover over a column title, or tap it, to see what it means.</p>
+<div class="tw">
+<div class="wrap"><table data-source="chances" data-row-key="team"><thead><tr><th data-field="team">Team</th><th data-field="win" tabindex="0" aria-describedby="def-1">Win</th><th data-field="final" tabindex="0" aria-describedby="def-2">Final</th><th data-field="semi" tabindex="0" aria-describedby="def-3">Semi-final</th><th data-field="last16" tabindex="0" aria-describedby="def-4">Last 16</th><th data-field="top8" tabindex="0" aria-describedby="def-5">Top eight</th></tr></thead><tbody data-draw="rows"></tbody></table></div>
+<div class="def" id="def-1" role="tooltip" hidden=""><b>Win</b> Lifts the trophy, by winning the final on 5 June.</div>
+<div class="def" id="def-2" role="tooltip" hidden=""><b>Final</b> Reaches the final, win or lose.</div>
+<div class="def" id="def-3" role="tooltip" hidden=""><b>Semi-final</b> Reaches the last four.</div>
+<div class="def" id="def-4" role="tooltip" hidden=""><b>Last 16</b> Reaches the round of 16, either by finishing in the top eight or by winning a play-off in February.</div>
+<div class="def" id="def-5" role="tooltip" hidden=""><b>Top eight</b> Finishes 1st to 8th in the league table in January, which skips the play-off. Teams in 9th to 24th must play one, and 25th to 36th are out.</div>
+</div>
+</div></section>
+<section class="tint" id="method"><div class="in two">
+<div><h2>How it works</h2><ul>
+<li>Each club has a strength rating based on past results. It is the average of my own rating and elofootball.com's.</li>
+<li>The rating gap and home advantage give the expected goals in each match.</li>
+<li>The remaining games and the bracket are played out 200,000 times under this season's rules.</li></ul></div>
+<div><h2>How far to trust it</h2><ul>
+<li>On 997 past Champions League matches it clearly beat fixed average chances. Adding recent form didn't improve it, so form is left out.</li>
+<li>Over the last 11 seasons, its favourite at the last-16 stage won the title once. A favourite here is still far more likely to lose than to win.</li>
+<li>It doesn't know about injuries, suspensions or transfers. The rating blend itself couldn't be tested on past seasons.</li></ul></div>
+</div></section>
+</div>
+<script>
+const ROWS=[{"team":"PSG","win":20.5,"final":35.56,"semi":57.13,"last16":99.68,"top8":97.79,"market":17.2},{"team":"Barcelona","win":19.9,"final":35.04,"semi":56.16,"last16":99.97,"top8":99.72,"market":21.4},{"team":"Real Madrid","win":16.5,"final":31.28,"semi":51.62,"last16":100.0,"top8":100.0,"market":17.2},{"team":"Arsenal","win":12.2,"final":23.11,"semi":41.52,"last16":94.87,"top8":73.55,"market":12.3},{"team":"Bayern Munich","win":6.5,"final":12.79,"semi":23.15,"last16":73.23,"top8":11.7,"market":8.6},{"team":"Man City","win":4.0,"final":8.9,"semi":20.06,"last16":79.21,"top8":33.7,"market":6.6},{"team":"Inter","win":3.3,"final":7.62,"semi":17.38,"last16":76.29,"top8":33.48,"market":2.1},{"team":"Borussia Dortmund","win":2.9,"final":7.42,"semi":20.29,"last16":92.72,"top8":80.69,"market":1.1},{"team":"Liverpool","win":2.8,"final":7.03,"semi":18.57,"last16":89.01,"top8":70.14,"market":5.0},{"team":"Aston Villa","win":1.9,"final":4.85,"semi":12.99,"last16":71.77,"top8":27.75,"market":1.3},{"team":"Como","win":1.8,"final":4.74,"semi":13.68,"last16":82.08,"top8":53.06,"market":1.7},{"team":"Porto","win":1.7,"final":4.16,"semi":10.84,"last16":68.13,"top8":26.95,"market":null},{"team":"Sporting","win":1.4,"final":3.76,"semi":10.11,"last16":65.6,"top8":18.74,"market":null},{"team":"Atlético Madrid","win":1.2,"final":3.06,"semi":7.85,"last16":50.13,"top8":2.86,"market":2.1},{"team":"Betis","win":0.7,"final":2.08,"semi":7.7,"last16":70.08,"top8":39.76,"market":0.8},{"team":"Galatasaray","win":0.5,"final":1.6,"semi":5.48,"last16":52.72,"top8":8.2,"market":null},{"team":"Roma","win":0.4,"final":1.16,"semi":3.48,"last16":28.59,"top8":0.0,"market":0.8},{"team":"Club Brugge","win":0.3,"final":1.03,"semi":3.59,"last16":44.04,"top8":9.63,"market":null},{"team":"Villarreal","win":0.3,"final":0.88,"semi":3.12,"last16":40.35,"top8":7.32,"market":0.6},{"team":"RB Leipzig","win":0.3,"final":0.78,"semi":2.75,"last16":31.26,"top8":0.0,"market":null},{"team":"Napoli","win":0.2,"final":0.53,"semi":2.18,"last16":29.82,"top8":0.0,"market":null},{"team":"Fenerbahçe","win":0.2,"final":0.53,"semi":2.06,"last16":32.1,"top8":4.08,"market":null},{"team":"PSV","win":0.1,"final":0.42,"semi":1.33,"last16":11.91,"top8":0.0,"market":null},{"team":"Bodø/Glimt","win":0.1,"final":0.41,"semi":1.45,"last16":16.92,"top8":0.0,"market":null},{"team":"Man United","win":0.1,"final":0.39,"semi":1.5,"last16":22.23,"top8":0.84,"market":1.3},{"team":"Lille","win":0.1,"final":0.35,"semi":1.47,"last16":23.74,"top8":0.0,"market":null},{"team":"Stuttgart","win":0.1,"final":0.26,"semi":1.15,"last16":19.37,"top8":0.01,"market":null},{"team":"Viking","win":0.0,"final":0.11,"semi":0.56,"last16":13.7,"top8":0.0,"market":null},{"team":"Shakhtar Donetsk","win":0.0,"final":0.07,"semi":0.41,"last16":9.98,"top8":0.02,"market":null},{"team":"Lens","win":0.0,"final":0.04,"semi":0.17,"last16":3.18,"top8":0.0,"market":null},{"team":"Slavia Prague","win":0.0,"final":0.02,"semi":0.09,"last16":1.61,"top8":0.0,"market":null},{"team":"LASK","win":0.0,"final":0.01,"semi":0.09,"last16":4.5,"top8":0.0,"market":null},{"team":"AEK Athens","win":0.0,"final":0.01,"semi":0.06,"last16":1.14,"top8":0.0,"market":null},{"team":"Feyenoord","win":0.0,"final":0.0,"semi":0.0,"last16":0.07,"top8":0.0,"market":null},{"team":"Slovan Bratislava","win":0.0,"final":0.0,"semi":0.0,"last16":0.0,"top8":0.0,"market":null},{"team":"Sabah","win":0.0,"final":0.0,"semi":0.0,"last16":0.0,"top8":0.0,"market":null}];
+const dash={made:{},
+  calc(id,c){this.made[id]=c.fn(ROWS)},
+  data(id){return {status:'ok',data:id in this.made?this.made[id]:ROWS}},
+  draw(name,fn){document.querySelectorAll('[data-draw="'+name+'"]').forEach(fn)}};
+</script>
+<script>
+// Light and dark mode: starts on the reader's own setting, then remembers the button
+const roots=()=>document.querySelectorAll('.cl');
+let saved=null;try{saved=localStorage.getItem('cl-mode')}catch(e){}
+const viewer=()=>document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+const setMode=m=>roots().forEach(r=>r.classList.toggle('dark',m==='dark'));
+setMode(saved||viewer());
+document.querySelectorAll('.tg').forEach(b=>b.addEventListener('click',()=>{
+  saved=b.closest('.cl').classList.contains('dark')?'light':'dark';setMode(saved);
+  try{localStorage.setItem('cl-mode',saved)}catch(e){}
+}));
+// Column definitions: hover, tap or keyboard focus
+document.querySelectorAll('.tw').forEach(tw=>{
+  const table=tw.querySelector('table'),tips=tw.querySelectorAll('.def');if(!table)return;
+  const hide=()=>{tips.forEach(t=>{t.hidden=true});table.className=''};
+  const show=e=>{
+    const c=e.target.closest('th'),n=c?c.cellIndex:0;hide();
+    const t=tw.querySelector('#def-'+n);if(!n||!t)return;
+    t.hidden=false;table.className='c'+n;
+    const a=tw.getBoundingClientRect(),b=c.getBoundingClientRect();
+    t.style.left=Math.max(0,Math.min(a.width-t.offsetWidth,b.left-a.left+b.width/2-t.offsetWidth/2))+'px';
+    t.style.top=b.top-a.top-t.offsetHeight-8+'px';
+  };
+  table.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')show(e)});
+  table.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hide()});
+  table.addEventListener('click',show);table.addEventListener('focusin',show);table.addEventListener('focusout',hide);
+  document.addEventListener('click',e=>{if(!table.contains(e.target))hide()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+});
+new MutationObserver(()=>{if(!saved)setMode(viewer())}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+const SPRITE='crests.png',ORDER=["Barcelona", "PSG", "Real Madrid", "Arsenal", "Bayern Munich", "Man City", "Inter", "Liverpool", "Borussia Dortmund", "Aston Villa", "Como", "Sporting", "Porto", "Atlético Madrid", "Betis", "Galatasaray", "Roma", "Club Brugge", "Villarreal", "RB Leipzig", "Man United", "Napoli", "Fenerbahçe", "Bodø/Glimt", "Lille", "Stuttgart", "PSV", "Viking", "Shakhtar Donetsk", "Lens", "Slavia Prague", "AEK Athens", "LASK", "Feyenoord", "Slovan Bratislava", "Sabah"];
+const crest=(team,size)=>{const s=document.createElement('span'),i=document.createElement('i'),n=ORDER.indexOf(team);s.className='cr';s.style.setProperty('--s',size);s.setAttribute('aria-hidden','true');
+  if(n>=0){i.style.backgroundImage='url('+SPRITE+')';i.style.backgroundPosition=(n%6)*20+'% '+Math.floor(n/6)*20+'%'}s.append(i);return s};
+const pct=v=>v>0&&v<0.1?'<0.1%':v<100&&v>=99.5?'>99%':v>=10?Math.round(v)+'%':v.toFixed(1)+'%';
+const one=v=>v.toFixed(1)+'%';
+dash.calc('topfive',{title:'Top five combined',description:'Sum of the five highest title chances',inputs:['chances'],fn:(chances)=>chances.slice(0,5).reduce((s,r)=>s+Number(r.win),0)});
+const cell=(i,f,fmt)=>el=>{const d=dash.data('chances');el.textContent=d.status==='ok'&&d.data[i]?(fmt?fmt(Number(d.data[i][f])):d.data[i][f]):'—'};
+dash.draw('lead2',cell(0,'team'));dash.draw('second2',cell(1,'team'));
+dash.draw('p1',cell(0,'win',one));dash.draw('p2',cell(1,'win',one));
+dash.draw('five',el=>{const d=dash.data('topfive');el.textContent=d.status==='ok'?Math.round(d.data)+'%':'—'});
+const mk=(c,p,t)=>{const e=document.createElement('div');e.className=c;if(t!=null)e.textContent=t;p.append(e);return e};
+const label=(el,rows)=>{el.setAttribute('role','img');el.setAttribute('aria-label','Title chances: '+rows.map(r=>r.team+' '+one(r.win)).join(', '))};
+dash.draw('steps',el=>{
+  const d=dash.data('chances');el.replaceChildren();if(d.status!=='ok')return;
+  const rows=d.data.slice(0,5);label(el,rows);
+  rows.forEach(r=>{const s=mk('st',el);s.append(crest(r.team,'clamp(50px,9vw,92px)'));mk('',s,r.team);mk('blk',s,one(r.win)).style.height=190*r.win/rows[0].win+'px'});
+});
+dash.draw('bars',el=>{
+  const d=dash.data('chances');
+  if(d.status!=='ok'){el.textContent=d.status==='error'?'The numbers could not be loaded.':'';return}
+  const rows=d.data.slice(0,12),max=Math.max(...rows.map(r=>Math.max(r.win,r.market||0)));
+  el.replaceChildren();label(el,rows);
+  const tip=document.createElement('div');tip.className='tip';tip.hidden=true;
+  rows.forEach(r=>{
+    const w=mk('row',el);w.append(crest(r.team,'36px'));mk('',w,r.team);const t=mk('track',w);
+    mk('b',t).style.width=100*r.win/max+'%';
+    if(r.market!=null)mk('tick',t).style.left=100*r.market/max+'%';
+    mk('val',t,one(r.win)).style.left='calc('+100*Math.max(r.win,r.market||0)/max+'% + 10px)';
+    w.onpointerenter=()=>{tip.textContent=r.team+': model '+one(r.win)+(r.market!=null?', bookmakers '+one(r.market):', not in the odds list');tip.hidden=false;tip.style.top=w.offsetTop+w.offsetHeight+'px';tip.style.left=Math.max(0,Math.min(el.clientWidth-tip.offsetWidth,el.clientWidth*.25))+'px'};
+    w.onpointerleave=()=>{tip.hidden=true};
+  });
+  el.append(tip);
+});
+dash.draw('rows',el=>{
+  const d=dash.data('chances');el.replaceChildren();if(d.status!=='ok')return;
+  d.data.forEach(r=>{const tr=document.createElement('tr');tr.dataset.key=encodeURIComponent(r.team);
+    ['team','win','final','semi','last16','top8'].forEach(k=>{const td=document.createElement('td');
+      if(k==='team'){const w=mk('tm',td);w.append(crest(r.team,'32px'));mk('',w,r.team)}
+      else{const v=Number(r[k]);td.textContent=pct(v);td.style.background='color-mix(in srgb,var(--bar) '+Math.round(v*.42)+'%,transparent)'}
+      tr.append(td)});el.append(tr)});
+});
+</script>
+</body>
+</html>
