@@ -149,6 +149,7 @@
 @media print{.cl .conf{display:none}}
 .cl .wait .b{transform:scaleX(0)}
 @media print{.cl .wait .b{transform:none}}
+.cl .dz{opacity:0}@media print{.cl .dz{opacity:1}}@media (prefers-reduced-motion:reduce){.cl .dz{opacity:1}}
 .cl section{padding:clamp(32px,5vw,56px) 0}
 .cl .tint{background:var(--soft)}
 .cl h2{font-size:clamp(calc(22*var(--u)),3vw,calc(30*var(--u)));line-height:1.15;letter-spacing:-.01em;font-weight:700;margin:0 0 6px}
@@ -626,6 +627,24 @@ const onEnter=(els,hold,enter)=>{
     else e.target.classList.add(hold)}),{root:document,rootMargin:'0px 0px -15% 0px'});
   els.forEach(e=>io.observe(e));
 };
+// Everything below the screen dissolves in, once, as the reader scrolls down to it: headings, paragraphs, table rows and cards one by one
+const WHOLE='p,li,ul.fg,h1,h2,h3,h4,tr,svg,button,summary,.rc,.key,.rch,.pitch',met=new WeakSet();let acted=false;
+const pieces=(e,out)=>{
+  if(met.has(e)||e.hidden||e.matches('.hero:not(.tv) .ground,.conf,.skip,.pcard,.tip,.rtip,.def')||e.dataset&&'draw' in e.dataset&&!e.childNodes.length)return out;
+  const q=e.getBoundingClientRect();if(!q.height)return out;
+  const text=[...e.childNodes].some(n=>n.nodeType===3&&n.data.trim()),card=()=>{const c=getComputedStyle(e);return c.backgroundColor!=='rgba(0, 0, 0, 0)'&&!e.matches('section,header,footer,.in,.wrap,table,thead,tbody')};
+  if(!e.matches('section,header')&&(e.matches(WHOLE)||text||!e.children.length||q.height<=140||q.height<=420&&card()))out.push([e,q.top]);else [...e.children].forEach(c=>pieces(c,out));
+  return out};
+const appear=(e,i)=>{if(!e.classList.contains('dz'))return;seer.unobserve(e);e.classList.remove('dz');if(i!=null&&!calm())e.animate([{opacity:0},{}],{duration:650,delay:Math.min(i*40,240),easing:'ease-out',fill:'backwards'})};
+const seer='IntersectionObserver' in window&&new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>appear(e.target,i)),{root:document,rootMargin:'0px 0px -6% 0px'});
+// What a press has just redrawn shows at once, so sorting and picking stay seamless
+const dissolve=()=>{if(calm()||!seer)return;[page(current?LISTS[current]?current:'team':'home'),document.querySelector('footer')].flatMap(v=>pieces(v,[])).forEach(([e,top])=>{met.add(e);if(!acted&&top>innerHeight){e.classList.add('dz');seer.observe(e)}})};
+const revisit=v=>{acted=false;v.querySelectorAll('*').forEach(e=>{met.delete(e);appear(e)})};
+if(seer){
+  ['click','change'].forEach(n=>addEventListener(n,()=>{acted=true;setTimeout(()=>{acted=false})},true));
+  addEventListener('scroll',()=>{if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)document.querySelectorAll('.dz').forEach((e,i)=>{if(e.getBoundingClientRect().top<innerHeight)appear(e,i)})},{passive:true});
+  addEventListener('focusin',e=>{const d=e.target.closest&&e.target.closest('.dz');if(d)appear(d,0)});
+}
 let watching=false;
 dash.draw('bars',el=>{
   const d=dash.data('chances');
@@ -1063,7 +1082,7 @@ const settle=(v,from)=>{
 const markPlace=box=>{if(box&&!calm())(box.matches('tr')?[...box.cells]:[box.querySelector('.blk')||box]).forEach(e=>running.push(e.animate([{boxShadow:'inset 0 0 0 99px color-mix(in srgb,var(--bar) 32%,transparent)'},{boxShadow:'inset 0 0 0 99px transparent'}],{duration:600,easing:'ease-out'})))};
 const show=(team,from,back)=>{
   if(team===current)return;if(!current||LISTS[current])Y[current||'home']=scrollY;current=team;seen={};opened=new Set();picks=['',''];kicked=true;
-  const list=LISTS[team];home.hidden=!!team;view.hidden=!team||list;Object.keys(LISTS).forEach(v=>{page(v).hidden=v!==team});if(dash.site)document.title=team?(list?list[0]:team)+': Champions League 2026/27':TITLE;
+  const list=LISTS[team];if(team)revisit(page(list?team:'team'));acted=false;home.hidden=!!team;view.hidden=!team||list;Object.keys(LISTS).forEach(v=>{page(v).hidden=v!==team});if(dash.site)document.title=team?(list?list[0]:team)+': Champions League 2026/27':TITLE;
   if(list){list.slice(1).forEach(n=>dash.draw(n));scrollTo(0,back?Y[team]:0);page(team).querySelector('h1').focus({preventScroll:true});settle(page(team))}
   else if(team){PARTS.forEach(n=>dash.draw(n));view.scrollIntoView();view.querySelector('h1').focus({preventScroll:true});settle(view,from)}
   else{const b=opener&&[...home.querySelectorAll(opener.where+' .go')].find(b=>b.dataset.team===opener.team);
@@ -1077,6 +1096,7 @@ if(dash.site){
   addEventListener('popstate',()=>show(fromAddress(),null,true));if(fromAddress())show(fromAddress());
   const how=performance.getEntriesByType('navigation')[0];let place=null;try{place=JSON.parse(sessionStorage.getItem('cl-place'))}catch(e){}
   if(place&&how&&how.type!=='navigate'&&place[0]===location.hash){Object.assign(Y,place[2]);if(place[3])folds().forEach((d,i)=>{d.open=place[3][i]});scrollTo(0,place[1])}}
+if(seer){dissolve();new MutationObserver(dissolve).observe(page('main'),{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','open']})}
 document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();const h=(page(LISTS[current]?current:current?'team':'home')).querySelector('section h2:not(:empty),section');h.tabIndex=-1;h.focus()});
 document.addEventListener('click',e=>{
   if(e.target.closest('.back'))return visit(null);
