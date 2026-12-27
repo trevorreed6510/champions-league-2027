@@ -155,6 +155,7 @@
 .cl h2{font-size:clamp(calc(22*var(--u)),3vw,calc(30*var(--u)));line-height:1.15;letter-spacing:-.01em;font-weight:700;margin:0 0 6px}
 .cl section p{margin:0;max-width:68ch}.cl .mut{color:var(--mut);font-size:calc(15*var(--u))}
 .cl .key{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:calc(15*var(--u));color:var(--mut)}
+.cl .shade{max-width:760px;margin:22px 0 28px}.cl .shade h3{margin:0 0 6px;font-size:calc(19*var(--u));line-height:1.3}.cl .shade p{margin:0 0 12px}.cl .shade ul{margin:14px 0 0;padding-left:20px;color:var(--mut)}.cl .shade li{margin:0 0 8px}.cl .shade li b{color:var(--ink)}.cl .scale{display:flex;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}.cl .scale>div{flex:1;padding:9px 0;text-align:center;font-size:calc(14*var(--u));font-variant-numeric:tabular-nums}@media (max-width:640px){.cl .scale>div{display:flex;justify-content:center;padding:9px 2px;min-width:0}.cl .scale>div:not(:nth-child(5n+1)){font-size:0}.cl .scale>div:first-child{justify-content:flex-start}.cl .scale>div:last-child{justify-content:flex-end}}
 .cl .key i{display:inline-block;margin-right:8px;vertical-align:-2px}
 .cl .kb{width:20px;height:12px;border-radius:0 4px 4px 0;background:var(--bar)}.cl .key .kt{position:relative;width:3px;height:18px;margin-right:18px;background:var(--mark)}
 .cl .bars{position:relative;margin:18px 0 14px;min-height:520px}
@@ -329,7 +330,16 @@
 </div></section>
 <section id="stages"><div class="in">
 <h2>How far each team gets</h2>
-<p class="mut">The share of simulated seasons in which each team got at least that far. Press a column title for its meaning, its arrows to sort, or a team for its page.</p>
+<p class="mut">The share of 200,000 simulated seasons in which each team got at least that far. Press a column title for its meaning, its arrows to sort, or a team for its page.</p>
+<div class="shade"><h3>What the green shading means</h3>
+<p>The green shows the same thing as the number in the cell: how likely it is. The higher the chance, the stronger the green.<span data-draw="shadeeg" data-source="chances"></span></p>
+<div class="scale" data-draw="scale" role="img" aria-label="Colour scale from no green at 0% to the full green at 100%"></div>
+<ul>
+<li><b>It rises evenly.</b> 0% has no green, 50% has half of the full green and 100% has all of it. In light mode stronger means darker, and in dark mode it means brighter. Green starts to show at a little over 1%. Small differences are hard to see, so go by the numbers for those.</li>
+<li><b>One scale for the whole table.</b> The same percentage gets the same green for every team and in every column, so you can compare any two cells.<span data-draw="pale" data-source="chances"></span></li>
+<li><b>Across a row.</b> From Title to Last 16 the green gets stronger or stays the same, because reaching the last 16 is easier than reaching the final or winning it. The biggest jump is often between Semi-final and Last 16, partly because the quarter-finals have no column. Top eight is about the league table. Every top-eight team goes to the last 16, so the green under Top eight is never stronger than the green under Last 16.</li>
+<li><b>What it doesn't show.</b> It isn't a club colour or a sign of how sure the model is. Little or no green only means that it happened in few or none of the simulated seasons. If you pick your own team, the green lines around its row only mark it.</li>
+</ul></div>
 <div class="tw">
 <div class="wrap"><table data-source="chances" data-row-key="team"><thead><tr><th data-field="team">Team<button class="so" type="button" aria-label="Sort by Team"><svg viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><path class="up" d="M6 1 11 7H1Z"></path><path class="dn" d="M6 17 1 11H11Z"></path></svg></button></th><th data-field="win" tabindex="0" aria-describedby="def-1" aria-sort="descending">Title<button class="so" type="button" aria-label="Sort by Title"><svg viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><path class="up" d="M6 1 11 7H1Z"></path><path class="dn" d="M6 17 1 11H11Z"></path></svg></button></th><th data-field="final" tabindex="0" aria-describedby="def-2">Final<button class="so" type="button" aria-label="Sort by Final"><svg viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><path class="up" d="M6 1 11 7H1Z"></path><path class="dn" d="M6 17 1 11H11Z"></path></svg></button></th><th data-field="semi" tabindex="0" aria-describedby="def-3">Semi-final<button class="so" type="button" aria-label="Sort by Semi-final"><svg viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><path class="up" d="M6 1 11 7H1Z"></path><path class="dn" d="M6 17 1 11H11Z"></path></svg></button></th><th data-field="last16" tabindex="0" aria-describedby="def-4">Last 16<button class="so" type="button" aria-label="Sort by Last 16"><svg viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><path class="up" d="M6 1 11 7H1Z"></path><path class="dn" d="M6 17 1 11H11Z"></path></svg></button></th><th data-field="top8" tabindex="0" aria-describedby="def-5">Top eight<button class="so" type="button" aria-label="Sort by Top eight"><svg viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><path class="up" d="M6 1 11 7H1Z"></path><path class="dn" d="M6 17 1 11H11Z"></path></svg></button></th></tr></thead><tbody data-draw="rows"></tbody></table></div>
 <div class="def" id="def-1" role="tooltip" hidden=""><b>Title</b> Lifts the trophy, by winning the final on 5 June.</div>
@@ -682,6 +692,11 @@ document.querySelectorAll('.so').forEach(b=>b.addEventListener('click',()=>{
 const sorted=rows=>{
   if(!sortBy)return rows;
   const by=[...rows].sort((a,b)=>sortBy==='team'?b.team.localeCompare(a.team):b[sortBy]-a[sortBy]);return up?by.reverse():by};
+// The shading of the big table, and the scale that explains it
+const green=v=>'color-mix(in srgb,var(--bar) '+Math.round(v*.42)+'%,var(--bg))';
+dash.draw('scale',el=>{el.replaceChildren();[0,10,20,30,40,50,60,70,80,90,100].forEach(v=>{const c=mk('',el);c.textContent=v+'%';c.style.backgroundColor=green(v)})});
+dash.draw('shadeeg',el=>{const [r]=rowsOf('chances'),v=r?Math.round(r.semi):0;el.textContent=v>0&&v<100?' For example, '+v+'% under Semi-final means that '+r.team+' reached the semi-finals in '+v+' of every 100 simulated seasons, so that cell has '+v+'% of the full green.':''});
+dash.draw('pale',el=>{const top=Math.max(...rowsOf('chances').map(r=>Number(r.win)));el.textContent=top>0&&top<25?' The Title column is faint from top to bottom because even the favourite has only a '+one(top)+' chance.':''});
 dash.draw('rows',el=>{
   // Where each team's row is on screen now, even halfway through a move
   const from={},glide=moving;moving=false;
@@ -690,7 +705,7 @@ dash.draw('rows',el=>{
   sorted(d.data).forEach(r=>{const tr=document.createElement('tr');if(r.team===mine)tr.className='my';tr.dataset.key=encodeURIComponent(r.team);
     ['team','win','final','semi','last16','top8'].forEach(k=>{const td=document.createElement('td');
       if(k==='team'){const w=mk('tm',td);w.append(crest(r.team,'32px'));go(r.team,mk('',w))}
-      else{const v=Number(r[k]);td.textContent=k==='win'?one(v):pct(v);td.style.backgroundColor='color-mix(in srgb,var(--bar) '+Math.round(v*.42)+'%,var(--bg))'}
+      else{const v=Number(r[k]);td.textContent=k==='win'?one(v):pct(v);td.style.backgroundColor=green(v)}
       tr.append(td)});el.append(tr)});
   const near=y=>y>-80&&y<innerHeight+80; // only rows that start or end on screen need to move
   if(glide)[...el.children].map(tr=>[tr,from[tr.dataset.key],tr.cells[0].getBoundingClientRect().top]).forEach(([tr,a,b])=>{
